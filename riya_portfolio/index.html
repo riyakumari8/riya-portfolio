@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riya Kumari | Data Science Portfolio</title>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.5/font/bootstrap-icons.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    
+    <style>
+        /* CSS Variables for Theme */
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --text-primary: #212529;
+            --text-secondary: #6c757d;
+            --accent-color: #6366f1;
+            --accent-hover: #4f46e5;
+            --card-bg: #ffffff;
+            --border-color: #e9ecef;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --accent-color: #818cf8;
+            --accent-hover: #6366f1;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --shadow: rgba(0, 0, 0, 0.3);
+        }
+
+        /* Global Styles (Remaining existing CSS) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            background-color: var(--card-bg) !important;
+            box-shadow: 0 2px 10px var(--shadow);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--accent-color) !important;
+        }
+
+        .nav-link {
+            color: var(--text-primary) !important;
+            font-weight: 500;
+            margin: 0 0.5rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-color) !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            background: var(--accent-color);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background: var(--accent-hover);
+            transform: rotate(180deg);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent-color), #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons .btn {
+            margin: 0.5rem;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary-custom {
+            background: var(--accent-color);
+            border: none;
+            color: white;
+        }
+
+        .btn-primary-custom:hover {
+            background: var(--accent-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px var(--shadow);
+        }
+
+        .btn-outline-custom {
+            border: 2px solid var(--accent-color);
+            color: var(--accent-color);
+            background: transparent;
+        }
+
+        .btn-outline-custom:hover {
+            background: var(--accent-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        /* Card Styles */
+        .custom-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .custom-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px var(--shadow);
+        }
+
+        /* About Section */
+        .about-img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        /* Skills Section */
+        .skill-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-item:hover {
+            background: var(--accent-color);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .skill-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        .skill-item:hover .skill-icon {
+            color: white;
+        }
+
+        /* Project Cards */
+        .project-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+
+        .project-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover .project-img {
+            transform: scale(1.1);
+        }
+
+        .project-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            padding: 2rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover .project-overlay {
+            transform: translateY(0);
+        }
+
+        .project-title {
+            color: white;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-desc {
+            color: #e0e0e0;
+            font-size: 0.9rem;
+        }
+
+        /* Timeline for Education & Experience */
+        .timeline-item {
+            position: relative;
+            padding-left: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            border: 4px solid var(--bg-primary);
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 9px;
+            top: 20px;
+            width: 2px;
+            height: 100%;
+            background: var(--border-color);
+        }
+
+        .timeline-item:last-child::after {
+            display: none;
+        }
+
+        .timeline-content {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .timeline-date {
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Certificate & Hackathon Badges */
+        .badge-item {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+            margin-bottom: 1.5rem;
+        }
+
+        .badge-item:hover {
+            border-color: var(--accent-color);
+            transform: scale(1.05);
+        }
+
+        .badge-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        /* Contact Form */
+        .form-control {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.75rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            background: var(--card-bg);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 0.2rem rgba(99, 102, 241, 0.25);
+            color: var(--text-primary);
+        }
+
+        .form-label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .error-message {
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-secondary);
+            padding: 2rem 0;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .social-links a {
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            margin: 0 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .navbar-collapse {
+                background: var(--card-bg);
+                padding: 1rem;
+                border-radius: 10px;
+                margin-top: 1rem;
+            }
+        }
+
+        /* Loading Animation */
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Success Message */
+        .success-message {
+            background: #10b981;
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            display: none;
+            margin-top: 1rem;
+        }
+
+        /* --- STATIC SOCIAL DOCK STYLES (NEW & SIMPLIFIED) --- */
+        .social-dock {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 1050; 
+            display: flex;
+            flex-direction: column-reverse; /* Stacks items vertically from bottom */
+            align-items: center;
+            gap: 10px; /* Space between icons */
+        }
+
+ .social-link {
+    width: 35px; 
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem; 
+    
+    /* --- MATTE LOOK APPLIED HERE --- */
+    color: var(--text-primary); /* Dark text for light mode */
+    background: none /* Light matte gray background */
+    box-shadow: none; /* *** THIS REMOVES THE NEON GLOW/SHINE *** */
+    border: none;
+    
+    transition: none; /* Removes any animation/transition */
+    text-decoration: none;
+}
+
+        .social-link:hover {
+            transform: scale(1.1);
+        }
+        
+        /* Specific Social Colors */
+        .social-link.linkedin { background: #0a66c2; }
+        .social-link.github { background: #333; }
+        .social-link.mail { background: #ea4335; }
+        .social-link.instagram { background: #e1306c; }
+        .social-link.twitter { background: #1da1f2; }
+        .social-link.youtube { background: #ff0000; }
+        .social-link.facebook { background: #1877f2; }
+        
+        [data-theme="dark"] .social-link {
+            box-shadow: 0 4px 8px rgba(255, 255, 255, 0.2);
+        }
+
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">Portfolio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#certificates">Certificates</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#hackathons">Hackathons</a></li>
+                    <li class="nav-item">
+                        <button class="theme-toggle" id="themeToggle" aria-label="Toggle Theme">
+                            <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="hero-content" data-aos="fade-up">
+                <h1 class="hero-title">Hi, I'm Riya Kumari</h1>
+                <p class="hero-subtitle">
+                    B.Tech CSE | Aspiring Data Analyst
+                </p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary-custom">
+                        <i class="bi bi-code-slash me-2"></i> View Projects
+                    </a>
+                    <a href="#contact" class="btn btn-outline-custom">
+                        <i class="bi bi-envelope-fill me-2"></i> Get In Touch
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="bg-secondary">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">About Me</h2>
+            <div class="row align-items-center">
+                <div class="col-lg-5 mb-3 mb-lg-0" data-aos="fade-right">
+                    <img src="C:\Users\riyak\OneDrive\Desktop\New folder\WhatsApp Image 2024-11-10 at 12.01.52_f286b90e.jpg" alt="Profile" class="about-img">
+                </div>
+                <div class="col-lg-7" data-aos="fade-left">
+                    <div class="custom-card">
+                        <h3 class="mb-3">B.Tech Student | Aspiring Data Analyst & ML Engineer</h3>
+                        <p class="text-secondary">
+                            I am a B.Tech Computer Science student with a specialization in Data Science from Lovely Professional University. My ambition is to transition into a Data Analyst or ML Engineer role where I can transform complex data into actionable insights.
+                        </p>
+                        <p class="text-secondary">
+                            My technical passion lies in Machine Learning, Generative AI, and Data Analytics. I possess strong foundational skills in Python, including the Scikit-learn and Pandas stack, and I am proficient in SQL and Data Visualization. My skills are validated by the Oracle Certified Generative AI Professional certification, demonstrating commitment to cutting-edge AI technologies.
+                        </p>
+                        <p class="text-secondary">
+                            My portfolio showcases diverse projects, including predictive modeling (for women's health) and the development of interactive Excel dashboards (for policy analysis), proving my ability to transition raw data into actionable insights.
+                        </p>
+                        <div class="mt-4">
+                            <span class="badge bg-primary me-2 mb-2">Machine Learning</span>
+                            <span class="badge bg-primary me-2 mb-2">Generative AI (OCI)</span>
+                            <span class="badge bg-primary me-2 mb-2">Data Analysis (Pandas/SQL)</span>
+                            <span class="badge bg-primary me-2 mb-2">Data Visualization</span>
+                            <span class="badge bg-primary me-2 mb-2">NLP & Chatbots</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Education</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="timeline-item" data-aos="fade-up">
+                        <div class="timeline-content">
+                            <div class="timeline-date">2023-2027</div>
+                            <h4>Bachelor of Technology in Computer Science (Data Science Spl.)</h4>
+                            <p class="text-secondary mb-2">Lovely Professional University| Jalandhar, Punjab</p>
+                            <p class="text-secondary">
+                                Focused on software engineering, data structures, algorithms, and web technologies. 
+                            </p>
+                        </div>
+                    </div>
+                    <div class="timeline-item" data-aos="fade-up" data-aos-delay="100">
+                        <div class="timeline-content">
+                            <div class="timeline-date">2021-2023</div>
+                            <h4>Higher Secondary Education (Science Stream)</h4>
+                            <p class="text-secondary mb-2">Mahaviri Saraswati Vidya Mandir | Siwan</p>
+                            <p class="text-secondary">
+                                Specialized in Science stream with focus on Mathematics, Physics and Chemistry. 
+                            </p>
+                        </div>
+                    </div>
+                    <div class="timeline-item" data-aos="fade-up" data-aos-delay="200">
+                        <div class="timeline-content">
+                            <div class="timeline-date">2019-2020</div>
+                            <h4>Secondary Education</h4>
+                            <p class="text-secondary mb-2">Mahaviri Saraswati Vidya Mandir | Siwan</p>
+                            <p class="text-secondary">
+                                Completed foundational education with excellent academic performance. 
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="bg-secondary">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Skills</h2>
+            <div class="row">
+                <div class="col-md-3 col-sm-6" data-aos="fade-up">
+                    <div class="skill-item">
+                        <i class="bi bi-file-earmark-code skill-icon"></i>
+                        <h5>Programming & Tools</h5>
+                        <p class="text-secondary small">Python, Java, C++, SQL (MySQL), R</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="skill-item">
+                        <i class="bi bi-bar-chart-fill skill-icon"></i>
+                        <h5>Data Analysis & Viz</h5>
+                        <p class="text-secondary small">Pandas, NumPy, Matplotlib, Seaborn, MS Excel</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="skill-item">
+                        <i class="bi bi-robot skill-icon"></i>
+                        <h5>ML & Generative AI</h5>
+                        <p class="text-secondary small">Scikit-learn, TensorFlow, Generative AI (OCI), NLP</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="skill-item">
+                        <i class="bi bi-cloud-check skill-icon"></i>
+                        <h5>Cloud & Versioning</h5>
+                        <p class="text-secondary small">Git, GitHub, OCI (Oracle Cloud), Data Modeling</p>
+                    </div>
+                </div>
+            </div> </div> </section>
+
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Projects</h2>
+            <div class="row g-4"> <div class="col-lg-4 col-md-6 d-flex align-items-stretch" data-aos="fade-up">
+                    <div class="project-card custom-card w-100">
+                        <img src="C:\Users\riyak\OneDrive\Desktop\New folder\Cycle Tracking & Prediction.png" alt="Menstrual Tracking Tool" class="project-img">
+                        <div class="p-3">
+                            <h4>ML Model: Personalized Cycle Tracking & Prediction</h4>
+                            <p class="text-secondary">
+                                **Developed a predictive solution** using Python to forecast menstrual cycle patterns. **Conducted extensive Exploratory Data Analysis (EDA)** and applied **statistical analysis** to build robust Machine Learning models, achieving high accuracy in cycle prediction.
+                            </p>
+                            <div class="mt-3">
+                                <span class="badge bg-primary me-2">Python</span>
+                                <span class="badge bg-primary me-2">Scikit-learn</span>
+                                <span class="badge bg-primary me-2">Pandas/Numpy</span>
+                                <span class="badge bg-primary">Data Modeling</span>
+                            </div>
+                        </div>
+                        <div class="project-overlay">
+                            <h5 class="project-title">Cycle Tracking & Prediction</h5>
+                            <p class="project-desc">Predicts the next cycle start date using Linear Regression & Random Forest models.</p>
+                            <a href="https://github.com/riyakumari8/menstrual-cycle-tracking/blob/main/README.md" target="_blank" class="btn btn-primary-custom btn-sm">View Project</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="100">
+                    <div class="project-card custom-card w-100">
+                        <img src="C:\Users\riyak\OneDrive\Desktop\New folder\mgnrega.png" alt="MGNREGA Dashboard" class="project-img">
+                        <div class="p-3">
+                            <h4>Interactive Dashboard: MGNREGA Policy Analysis</h4>
+                            <p class="text-secondary">
+                                **Created a dynamic and automated Excel Dashboard** for analyzing key performance indicators (**KPIs**) of the MGNREGA scheme in Punjab. **Utilized Power Query and Excel Macros** to automate data cleaning and real-time report generation, enabling efficient policy performance reporting.
+                            </p>
+                            <div class="mt-3">
+                                <span class="badge bg-primary me-2">MS Excel</span>
+                                <span class="badge bg-primary me-2">Power Query</span>
+                                <span class="badge bg-primary me-2">Data Visualization</span>
+                                <span class="badge bg-primary">Data Automation</span>
+                            </div>
+                        </div>
+                        <div class="project-overlay">
+                            <h5 class="project-title">MGNREGA Dashboard</h5>
+                            <p class="project-desc">Analyzes and visualizes government rural employment program data using interactive dashboards.</p>
+                            <a href="https://github.com/riyakumari8/MGNREGA-Dashboard" target="_blank" class="btn btn-primary-custom btn-sm">View Project</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="100">
+                    <div class="project-card custom-card w-100">
+                        <img src="C:\Users\riyak\OneDrive\Desktop\New folder\chatbot.png" alt="Yoga Chatbot" class="project-img">
+                        <div class="p-3">
+                            <h4>NLP-Powered Conversational Yoga Guide</h4>
+                            <p class="text-secondary">
+                                **Engineered an NLP-based chatbot** to provide personalized guidance on yoga, pranayama, and meditation. Developed a **knowledge-based conversational interface** (using pure JS in the frontend) to deliver immediate, context-aware wellness assistance.
+                            </p>
+                            <div class="mt-3">
+                                <span class="badge bg-primary me-2">Python/NLP</span>
+                                <span class="badge bg-primary me-2">JavaScript</span>
+                                <span class="badge bg-primary me-2">HTML/CSS</span>
+                                <span class="badge bg-primary me-2">Conversational AI</span>
+                            </div>
+                        </div>
+                        <div class="project-overlay">
+                            <h5 class="project-title">Yoga Chatbot</h5>
+                            <p class="project-desc">A wellness-focused chatbot leveraging NLP for personalized yoga assistance.</p>
+                            <a href="https://github.com/riyakumari8/Yoga-chatbot" target="_blank" class="btn btn-primary-custom btn-sm">View Project</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="bg-secondary">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Experience</h2>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    
+                    <div class="timeline-item" data-aos="fade-up">
+                        <div class="timeline-content">
+                            <div class="timeline-date">Summer 2024 (72 Hours)</div>
+                            <h4>Specialized Training: Data Structures & Algorithms</h4>
+                            <p class="text-secondary mb-2">CipherSchools | Remote Certification</p>
+                            <p class="text-secondary">
+                                Completed intensive 72-hour training focused on core DSA concepts, essential for efficient coding and problem-solving in Machine Learning.
+                            </p>
+                            <ul class="text-secondary">
+                                <li>Mastered advanced data structures, including Trees, Graphs, and Hashmaps, and their applications in optimization.</li>
+                                <li>Applied complex algorithms (e.g., Dynamic Programming and Greedy algorithms) to solve 50+ medium-to-hard coding problems.</li>
+                                <li>Improved problem-solving efficiency, directly benefiting performance optimization in Python scripting for data analysis projects.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                   
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="certificates">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Certificates</h2>
+            <div class="row g-4">
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up">
+                    <div class="badge-item">
+                        <i class="bi bi-award-fill badge-icon"></i>
+                        <h5>Oracle Cloud Infrastructure 2025 Certified Generative AI Professional</h5>
+                        <p class="text-secondary">Oracle University</p>
+                        <p class="small text-secondary">Issued: Sep 2025</p>
+                        
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="badge-item">
+                        <i class="bi bi-trophy-fill badge-icon"></i>
+                        <h5>Oracle Cloud Infrastructure 2024 Certified AI Foundations Associate</h5>
+                        <p class="text-secondary">Oracle University</p>
+                        <p class="small text-secondary">Issued: May 2025</p>
+                       
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+                    <div class="badge-item">
+                        <i class="bi bi-star-fill badge-icon"></i>
+                        <h5>Responsive Web Design Developer Certification</h5>
+                        <p class="text-secondary">freeCodeCamp</p>
+                        <p class="small text-secondary">Issued: Oct 2023</p>
+<p></p>
+                    </div>
+                </div>
+                
+                
+
+                <div class="w-100 d-none d-lg-block"></div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="badge-item">
+                        <i class="bi bi-mortarboard-fill badge-icon"></i>
+                        <h5>Object Oriented Programming</h5>
+                        <p class="text-secondary">Lovely Professional University</p>
+                        <p class="small text-secondary">Issued: Dec 2023</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="badge-item">
+                        <i class="bi bi-shield-fill-check badge-icon"></i>
+                        <h5>Data Structures and Algorithm</h5>
+                        <p class="text-secondary">Lovely Professional University</p>
+                        <p class="small text-secondary">Issued: Dec 2023</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="badge-item">
+                        <i class="bi bi-patch-check-fill badge-icon"></i>
+                        <h5>Java Programming (72 Hours)</h5>
+                        <p class="text-secondary">Lovely Professional University</p>
+                        <p class="small text-secondary">Issued: Aug 2023</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="hackathons" class="bg-secondary">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Hackathons</h2>
+            <div class="row">
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="custom-card">
+                        <div class="d-flex align-items-start">
+                            <i class="bi bi-award-fill" style="font-size: 2.5rem; margin-right: 1.5rem; color: var(--text-secondary);"></i>
+                            <div>
+                                <h4>Code-A-Haunt Hackathon</h4>
+                                <p class="text-secondary mb-2"><strong>Participant</strong> | Feb-Mar 2024</p>
+                                <p class="text-secondary">
+                                    Participated in a 24-hour hackathon organized by Coding Blocks and Lovely Professional University,
+                                    demonstrating strong coding and problem-solving skills during the event.
+                                </p>
+                                <div class="mt-2">
+                                    <span class="badge bg-secondary me-2">Coding</span>
+                                    <span class="badge bg-secondary me-2">Problem Solving</span>
+                                    <span class="badge bg-secondary">Hackathon</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Contact Me</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="custom-card" data-aos="fade-up">
+                        <form id="contactForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="name" class="form-label">Full Name *</label>
+                                    <input type="text" class="form-control" id="name" placeholder="John Doe">
+                                    <div class="error-message" id="nameError">Please enter your name</div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="email" class="form-label">Email Address *</label>
+                                    <input type="email" class="form-control" id="email" placeholder="john@example.com">
+                                    <div class="error-message" id="emailError">Please enter a valid email</div>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="subject" class="form-label">Subject *</label>
+                                <input type="text" class="form-control" id="subject" placeholder="Project Inquiry">
+                                <div class="error-message" id="subjectError">Please enter a subject</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Message *</label>
+                                <textarea class="form-control" id="message" rows="5" placeholder="Tell me about your project..."></textarea>
+                                <div class="error-message" id="messageError">Please enter your message</div>
+                            </div>
+                            <button type="submit" class="btn btn-primary-custom w-100">
+                                <i class="bi bi-send-fill me-2"></i>Send Message
+                            </button>
+                            <div class="success-message" id="successMessage">
+                                <i class="bi bi-check-circle-fill me-2"></i>Thank you! Your message has been sent successfully.
+                            </div>
+                        </form>
+                    </div>
+                    
+                   
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p class="text-secondary mb-0">&copy; 2024 Riya Kumari. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <div class="social-dock">
+    
+    <a href="tel:+919973430802" class="social-link mail" aria-label="Call Me">
+        <i class="bi bi-telephone-fill"></i>
+    </a>
+    
+    <a href="mailto:riyakumarirk08@gmail.com" class="social-link mail" aria-label="Email">
+        <i class="bi bi-envelope-fill"></i>
+    </a>
+    
+    <a href="https://www.linkedin.com/in/riya-kumari-2ba0a5297/" target="_blank" class="social-link linkedin" aria-label="LinkedIn">
+        <i class="bi bi-linkedin"></i>
+    </a>
+    
+    <a href="https://github.com/riyakumari8" target="_blank" class="social-link github" aria-label="GitHub">
+        <i class="bi bi-github"></i>
+    </a>
+    
+    <a href="https://www.instagram.com/riyaaa._.08/" target="_blank" class="social-link instagram" aria-label="Instagram">
+        <i class="bi bi-instagram"></i>
+    </a>
+    
+    <a href="https://x.com/RiyaKumari82267" target="_blank" class="social-link twitter" aria-label="Twitter">
+        <i class="bi bi-twitter"></i>
+    </a>
+    
+    <a href="https://www.youtube.com/@Riya._.0805" target="_blank" class="social-link youtube" aria-label="YouTube">
+        <i class="bi bi-youtube"></i>
+    </a>
+    
+    
+
+</div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    
+    <script>
+        // Initialize AOS (Animate On Scroll)
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+
+        // Theme Toggle Functionality
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const htmlElement = document.documentElement;
+        
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        htmlElement.setAttribute('data-theme', currentTheme);
+        updateThemeIcon(currentTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = htmlElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            htmlElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        });
+
+        function updateThemeIcon(theme) {
+            if (theme === 'dark') {
+                themeIcon.classList.remove('bi-moon-stars-fill');
+                themeIcon.classList.add('bi-sun-fill');
+            } else {
+                themeIcon.classList.remove('bi-sun-fill');
+                themeIcon.classList.add('bi-moon-stars-fill');
+            }
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.padding = '0.5rem 0';
+            } else {
+                navbar.style.padding = '1rem 0';
+            }
+        });
+
+        // Close mobile menu when clicking on a nav link
+        const navLinks = document.querySelectorAll('.nav-link');
+        const navbarCollapse = document.querySelector('.navbar-collapse');
+        
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (navbarCollapse.classList.contains('show')) {
+                    navbarCollapse.classList.remove('show');
+                }
+            });
+        });
+
+        // Contact Form Validation and Submission
+        const contactForm = document.getElementById('contactForm');
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const subjectInput = document.getElementById('subject');
+        const messageInput = document.getElementById('message');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            clearErrors();
+            
+            let isValid = true;
+
+            // Validation Logic (simplified for brevity)
+            if (nameInput.value.trim() === '' || nameInput.value.trim().length < 2) {
+                showError('nameError', 'Please enter your name');
+                isValid = false;
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (emailInput.value.trim() === '' || !emailRegex.test(emailInput.value.trim())) {
+                showError('emailError', 'Please enter a valid email address');
+                isValid = false;
+            }
+
+            if (subjectInput.value.trim() === '' || subjectInput.value.trim().length < 3) {
+                showError('subjectError', 'Please enter a subject');
+                isValid = false;
+            }
+
+            if (messageInput.value.trim() === '' || messageInput.value.trim().length < 10) {
+                showError('messageError', 'Please enter your message');
+                isValid = false;
+            }
+
+            if (isValid) {
+                const successMessage = document.getElementById('successMessage');
+                successMessage.style.display = 'block';
+                
+                contactForm.reset();
+                
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                }, 5000);
+            }
+        });
+
+        function showError(errorId, message) {
+            const errorElement = document.getElementById(errorId);
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+            errorElement.previousElementSibling.style.borderColor = '#ef4444';
+        }
+
+        function clearErrors() {
+            const errorMessages = document.querySelectorAll('.error-message');
+            errorMessages.forEach(error => {
+                error.style.display = 'none';
+            });
+            
+            const inputs = document.querySelectorAll('.form-control');
+            inputs.forEach(input => {
+                input.style.borderColor = 'var(--border-color)';
+            });
+        }
+
+        // Real-time validation (simplified)
+        nameInput.addEventListener('input', () => { 
+            if (nameInput.value.trim().length >= 2) document.getElementById('nameError').style.display = 'none'; 
+        });
+        emailInput.addEventListener('input', () => { 
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (emailRegex.test(emailInput.value.trim())) document.getElementById('emailError').style.display = 'none';
+        });
+        subjectInput.addEventListener('input', () => { 
+            if (subjectInput.value.trim().length >= 3) document.getElementById('subjectError').style.display = 'none';
+        });
+        messageInput.addEventListener('input', () => { 
+            if (messageInput.value.trim().length >= 10) document.getElementById('messageError').style.display = 'none';
+        });
+        
+        // Smooth scroll offset for fixed navbar
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 80; // Navbar height
+                    const targetPosition = target.offsetTop - offset;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add active class to nav links based on scroll position
+        const sections = document.querySelectorAll('section');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (window.pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
